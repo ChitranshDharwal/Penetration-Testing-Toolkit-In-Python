@@ -1,10 +1,9 @@
 # modules/port_scanner.py
-
 import socket
 import threading
 from queue import Queue
 
-print_lock = threading.Lock()  # prevent jumbled output
+print_lock = threading.Lock() 
 
 def scan_port(target, port):
     try:
@@ -36,16 +35,16 @@ def run_port_scanner():
 
     print(f"\n[+] Scanning {target} from port {start_port} to {end_port}...\n")
 
-    # queue for ports
+
     q = Queue()
 
-    # create worker threads
+ 
     for _ in range(threads):
         t = threading.Thread(target=threader, args=(target, q))
         t.daemon = True
         t.start()
 
-    # add ports to queue
+
     for port in range(start_port, end_port + 1):
         q.put(port)
 

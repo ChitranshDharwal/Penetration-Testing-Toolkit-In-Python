@@ -1,5 +1,4 @@
 # modules/banner_grabber.py
-
 import socket
 
 def grab_banner(target, port):

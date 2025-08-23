@@ -1,5 +1,4 @@
-# modules/directory_fuzzer.py
-
+# modules/dir_fuzzer.py
 import requests
 import threading
 from queue import Queue
@@ -15,7 +14,7 @@ def run_directory_fuzzer():
     # Ask user for wordlist
     wordlist_file = input("Enter wordlist path (or press Enter for default): ").strip()
     if wordlist_file == "":
-        # Small default wordlist
+        #default wordlist
         wordlist = ["admin", "login", "uploads", "images", "dashboard", "config", "server-status"]
     else:
         try:
@@ -43,22 +42,18 @@ def run_directory_fuzzer():
                     print(f"\033[94m[REDIRECT] {url} ({status})\033[0m")
                 elif status == 403:
                     print(f"\033[91m[FORBIDDEN] {url} (403)\033[0m")
-                # You can show all responses if you want:
-                # else:
-                #     print(f"[{status}] {url}")
-
             except requests.RequestException:
                 pass
             q.task_done()
 
-    # Launch threads
+
     threads = []
-    thread_count = 20  # number of parallel workers
+    thread_count = 20 
     for _ in range(thread_count):
         t = threading.Thread(target=worker)
         t.daemon = True
         t.start()
         threads.append(t)
 
-    q.join()  # wait for all tasks
+    q.join()
     print("\n\033[93m[+] Directory fuzzing complete!\033[0m")
